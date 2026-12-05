@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أحمد مصطفى | محتوى · تصميم · موشن</title>
+<meta name="description" content="سكريبت، تصوير، مونتاج، موشن جرافيك، تصميم، وإدارة صفحات لأي بيزنس عايز يتشاف.">
+<meta name="theme-color" content="#0E0F12">
+<link rel="icon" type="image/webp" href="assets/ahmed.webp">
+<link rel="apple-touch-icon" href="assets/ahmed.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أحمد مصطفى | محتوى · تصميم · موشن">
+<meta property="og:description" content="سكريبت، تصوير، مونتاج، موشن جرافيك، تصميم، وإدارة صفحات لأي بيزنس عايز يتشاف.">
+<meta property="og:image" content="https://ahmed-mustafa-fathy.github.io/portfolio/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ahmed-mustafa-fathy.github.io/portfolio/">
+<link rel="canonical" href="https://ahmed-mustafa-fathy.github.io/portfolio/">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#08090B;color:#F4F1EA;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.page{max-width:560px;margin:0 auto;background:#0E0F12;min-height:100vh;overflow:hidden}
+h1,h2,.disp{font-family:Alexandria,sans-serif}
+h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
+.muted{color:#A3A6AE}.soft{color:#C9CBD1}
+.sec{padding:36px 20px 8px;display:flex;flex-direction:column;gap:16px}
+.box{background:#17191E;border:1px solid #2E3138;border-radius:18px}
+.wa{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:#1FA855;color:#fff;font-weight:600;text-decoration:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes words{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-25%)}50%,70%{transform:translateY(-50%)}75%,95%{transform:translateY(-75%)}100%{transform:translateY(0)}}
+@keyframes glow{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55)}100%{box-shadow:0 0 0 14px rgba(31,168,85,0)}}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.bob{animation:bob 6s ease-in-out infinite}
+.words{animation:words 9s cubic-bezier(.7,0,.3,1) infinite}
+.glow{animation:glow 2.2s ease-out infinite}
+.card{transition:transform .35s ease,border-color .35s ease}.card:hover{transform:translateY(-4px);border-color:#FF7A1A}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+/* hero stack */
+.stack{position:relative;height:330px;margin-top:16px}
+.stack>div{position:absolute;border-radius:14px;overflow:hidden}
+.stack img{width:100%;height:100%;object-fit:cover}
+.s-r{top:60px;right:2%;width:38%;aspect-ratio:3/4;rotate:6deg;box-shadow:0 14px 28px rgba(0,0,0,.45);animation-delay:-2s!important}
+.s-l{top:150px;left:2%;width:38%;aspect-ratio:1/1;rotate:-6deg;box-shadow:0 14px 28px rgba(0,0,0,.45);animation-delay:-4s!important}
+.s-c{top:10px;left:50%;width:40%;aspect-ratio:3/4;transform:translateX(-50%);border-radius:16px!important;box-shadow:0 18px 36px rgba(0,0,0,.5),0 0 0 1px rgba(255,122,26,.35)}
+/* tabs + grid */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:40px;padding:0 16px;border:1px solid #2E3138;border-radius:999px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:transparent;color:#C9CBD1}
+.chip[aria-selected="true"]{background:#FF7A1A;border-color:#FF7A1A;color:#16110C}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:start}
+.tile{border-radius:12px;overflow:hidden;background:#1E2128;border:1px solid #2E3138}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;background:#000}
+.tile img{transition:transform .4s ease;cursor:zoom-in}.tile:hover img{transform:scale(1.03)}
+.wide{grid-column:span 2}
+.pill{align-self:flex-start;font-size:13px;font-weight:600;color:#FF9A4D;background:#2A1C12;border-radius:999px;padding:6px 12px}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-height:92vh;border-radius:10px}
+@media (min-width:600px){.page{border-left:1px solid #1B1D22;border-right:1px solid #1B1D22}}
+/* desktop: a full-width site instead of a phone column */
+@media (min-width:960px){
+  .page{max-width:1120px}
+  h2{font-size:32px}
+  .page>header{padding:22px 40px!important}
+  .page>section:not(.stack):not(.box){padding-left:40px!important;padding-right:40px!important}
+  .page>section.box{margin-left:40px!important;margin-right:40px!important}
+  .page>section h1{font-size:52px!important}
+  .page>section p.soft{font-size:18px!important;max-width:720px}
+  .stack{height:520px;max-width:760px;margin:16px auto 0}
+  .chips{padding:0 40px}
+  #work>div{padding-left:40px!important;padding-right:40px!important}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  #services{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+  #services>div:last-child{grid-column:auto!important}
+  #steps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div id="forBanner" hidden style="background:#FF7A1A;color:#16110C;font-size:13px;font-weight:600;text-align:center;padding:8px 16px">صفحة خاصة معمولة لـ <span id="forName"></span></div>
+
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px">
+    <div style="display:flex;align-items:center;gap:10px">
+      <img src="assets/ahmed.webp" alt="أحمد مصطفى" style="width:40px;height:40px;border-radius:20px;object-fit:cover;object-position:50% 20%;border:1px solid #FF7A1A">
+      <div>
+        <div class="disp" style="font-weight:800;font-size:18px">أحمد مصطفى</div>
+        <div class="muted" style="font-size:12px">محتوى · تصميم · موشن</div>
+      </div>
+    </div>
+    <a class="wa" href="https://wa.me/201007889395" target="_blank" rel="noopener" aria-label="ابعت على واتساب" style="width:44px;height:44px;border-radius:22px">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.6-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+    </a>
+  </header>
+
+  <section style="padding:20px 20px 8px;display:flex;flex-direction:column;gap:16px">
+    <div class="rise" style="align-self:flex-start;font-size:12px;font-weight:600;color:#FF9A4D;border:1px solid #3A2A1E;border-radius:999px;padding:6px 12px">سكريبت · تصوير · موشن · إدارة صفحات</div>
+    <h1 class="rise" style="margin:0;font-size:34px;line-height:1.3;font-weight:800;animation-delay:.12s">محتوى بيخلّي الناس <span style="display:inline-block;height:1.3em;overflow:hidden;vertical-align:bottom;color:#FF7A1A"><span class="words" style="display:flex;flex-direction:column"><span style="height:1.3em">توقف</span><span style="height:1.3em">تتفرج</span><span style="height:1.3em">تتفاعل</span><span style="height:1.3em">تتواصل</span></span></span></h1>
+    <p class="rise soft" style="margin:0;font-size:16px;line-height:1.75;animation-delay:.24s">سكريبت، تصوير، مونتاج، موشن جرافيك، وإدارة الصفحة. لأي بيزنس أو صاحب فكرة عايز صفحته تتشاف، من الفكرة لحد النشر.</p>
+    <div class="rise" style="display:flex;gap:10px;animation-delay:.36s">
+      <a class="wa glow" href="https://wa.me/201007889395" target="_blank" rel="noopener" style="flex:1;height:52px;font-size:16px">ابعت على واتساب</a>
+      <a href="#work" style="flex:none;display:flex;align-items:center;justify-content:center;height:52px;padding:0 18px;border-radius:14px;border:1px solid #2E3138;font-weight:600;font-size:15px;text-decoration:none">شوف الشغل</a>
+    </div>
+  </section>
+
+  <section class="stack" aria-label="أحسن 3 تصميمات">
+    <div class="bob s-r"><img src="assets/fan_harry.webp" alt="بوستر هاري بوتر فان آرت"></div>
+    <div class="bob s-l"><img src="assets/yc_wisdom.webp" alt="بوست لعيادة YouCan"></div>
+    <div class="s-c"><div class="bob" style="width:100%;height:100%"><img src="assets/ma_x.webp" alt="بوستر Physics Thunderbolt"></div></div>
+  </section>
+
+  <section style="padding:8px 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+    <div class="box" style="border-radius:14px;padding:14px 10px;text-align:center"><div class="disp" dir="ltr" style="font-size:22px;font-weight:800;color:#FF7A1A">2020</div><div class="muted" style="font-size:12px;line-height:1.5">شغالين من سنة</div></div>
+    <div class="box" style="border-radius:14px;padding:14px 10px;text-align:center"><div class="disp" dir="ltr" style="font-size:22px;font-weight:800;color:#FF7A1A">+100</div><div class="muted" style="font-size:12px;line-height:1.5">تصميم اتسلّم</div></div>
+    <div class="box" style="border-radius:14px;padding:14px 10px;text-align:center"><div class="disp" dir="ltr" style="font-size:22px;font-weight:800;color:#FF7A1A">5</div><div class="muted" style="font-size:12px;line-height:1.5">مجالات مختلفة</div></div>
+  </section>
+
+  <!-- مكان الفيديو التعريفي: يتفعّل لما الفيديو يجهز -->
+
+  <section id="work" style="padding:32px 0 8px;display:flex;flex-direction:column;gap:16px">
+    <div style="padding:0 20px;display:flex;flex-direction:column;gap:6px">
+      <h2>أهم المشاريع</h2>
+      <p class="muted" style="margin:0;font-size:14px;line-height:1.6">نماذج من شغل حقيقي في مجالات مختلفة. اختار المجال وشوف.</p>
+    </div>
+    <div class="chips" role="tablist" id="tabs"></div>
+    <div style="padding:0 20px;display:flex;flex-direction:column;gap:14px">
+      <article class="box card" style="padding:16px;display:flex;flex-direction:column;gap:8px">
+        <div id="csTag" style="font-size:12px;color:#FF9A4D;font-weight:600"></div>
+        <div id="csTitle" class="disp" style="font-size:18px;font-weight:700"></div>
+        <div class="soft" style="font-size:14px;line-height:1.65"><span class="muted">المطلوب: </span><span id="csNeed"></span></div>
+        <div class="soft" style="font-size:14px;line-height:1.65"><span class="muted">اتعمل إيه: </span><span id="csDid"></span></div>
+        <div class="pill" id="csResult" style="margin-top:4px"></div>
+      </article>
+      <div class="grid" id="grid"></div>
+      <div id="note" class="muted" style="font-size:12px;line-height:1.6;color:#7D8088"></div>
+    </div>
+  </section>
+
+  <section class="sec reveal">
+    <h2>أكبر المشاريع اللي اشتغلنا عليها</h2>
+    <div style="display:flex;gap:14px;align-items:center">
+      <img src="assets/ahmed.webp" alt="أحمد مصطفى" style="flex:none;width:96px;height:96px;border-radius:20px;object-fit:cover;object-position:50% 20%;border:1px solid #FF7A1A">
+      <p class="soft" style="margin:0;font-size:15px;line-height:1.75">أحمد مصطفى. من 2020 شغال على المحتوى البصري لصناع محتوى وبيزنسات وجهات خيرية، ودي أهم المحطات:</p>
+    </div>
+    <div id="exp" style="display:flex;flex-direction:column;border-right:2px solid #2E3138;margin-right:6px"></div>
+  </section>
+
+  <section class="sec reveal">
+    <h2>كل اللي حضورك أونلاين محتاجه.. في مكان واحد</h2>
+    <p class="soft" style="margin:0;font-size:15px;line-height:1.75">من الفكرة لحد ما الريل ينزل ويتابَع، كل خطوة ماشية بنفس الرؤية. ومعاك مسؤول واحد عارف صفحتك كويس، فمش هتشرح نفس الكلام مرتين.</p>
+    <div id="services" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"></div>
+  </section>
+
+  <section class="sec reveal">
+    <h2>إزاي بنشتغل</h2>
+    <p class="soft" style="margin:0;font-size:15px;line-height:1.75">مفيش قالب ثابت. كل شغل بيتظبط على مقاس صاحبه، وكل حاجة بالاتفاق وعلى حسب راحتك.</p>
+    <div id="steps" style="display:flex;flex-direction:column;gap:16px"></div>
+  </section>
+
+  <section class="box reveal" style="margin:36px 20px 0;padding:22px 20px;display:flex;flex-direction:column;gap:12px">
+    <h2 style="font-size:24px">الأسعار</h2>
+    <p class="soft" style="margin:0;font-size:15px;line-height:1.75">السعر بيتحدد على حسب الشغل المطلوب. ولو محتاج أكتر من حاجة، بنعملك باقة مخصوص على قد احتياج صفحتك، وبأسعار مميزة جدًا للباقات.</p>
+    <a href="https://wa.me/201007889395" target="_blank" rel="noopener" style="align-self:flex-start;font-size:15px;font-weight:600;color:#FF9A4D;text-decoration:none">ابعت اللي محتاجه ونبعتلك عرض سعر ←</a>
+  </section>
+
+  <section id="contact" style="margin-top:36px;background:#FF7A1A;color:#16110C;padding:36px 20px;display:flex;flex-direction:column;gap:16px">
+    <h2>عندك فكرة؟ ابعتها ونقولك هتتعمل إزاي</h2>
+    <a href="https://wa.me/201007889395" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:14px;background:#0E0F12;color:#fff;font-weight:600;font-size:17px;text-decoration:none">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1FA855" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.6-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
+      ابعت على واتساب
+    </a>
+    <div style="font-size:13px;text-align:center">واتساب: <span dir="ltr">0100 788 9395</span></div>
+  </section>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="عرض الصورة"><img id="lbImg" alt=""></div>
+
+<script>
+(function(){
+  // personal banner: ?to=Name or #to=Name
+  try{
+    var q=new URLSearchParams(location.search), h=new URLSearchParams(location.hash.slice(1));
+    var who=q.get('to')||h.get('to');
+    if(who){document.getElementById('forName').textContent=who;document.getElementById('forBanner').hidden=false;}
+  }catch(e){}
+
+  var A='assets/';
+  function img(f,alt,ar,wide){return{t:'img',f:f,alt:alt,ar:ar,wide:!!wide}}
+  function vid(f,alt){return{t:'vid',f:f,alt:alt,ar:'16 / 9',wide:true}}
+  function reel(f,p,alt){return{t:'reel',f:f,p:p,alt:alt,ar:'9 / 16'}}
+  var data={
+    clinic:{label:'عيادات',cs:{tag:'YouCan Dental Clinic',title:'عيادة أسنان جديدة عمرها شهر',need:'الناس تعرف العيادة وتثق في الدكتورة من أول بوست',did:'هوية ثابتة للبوستات، وريلز الدكتورة بتشرح، وريلز موشن جرافيك',result:'محتوى ثابت الهوية من أول بوست'},items:[
+      img('yc_doctor.webp','تصميم لعيادة YouCan','1 / 1'),img('yc_services.webp','تصميم لعيادة YouCan','1 / 1'),
+      reel('yc_reel_doctor.mp4','yc_reel_doctor_poster.jpg','ريل الدكتورة بتشرح'),reel('yc_reel_questions.mp4','yc_reel_questions_poster.jpg','ريل عرفونا أسئلتكم'),
+      img('yc_wisdom.webp','تصميم لعيادة YouCan','1 / 1'),img('yc_braces.webp','تصميم لعيادة YouCan','1 / 1'),
+      img('yc_offer.webp','عرض لعيادة YouCan','1 / 1'),img('yc_free.webp','عرض لعيادة YouCan','1 / 1'),
+      img('noha1.webp','كارت عيادة Noha Care - وش','3 / 2'),img('noha2.webp','كارت عيادة Noha Care - ضهر','3 / 2')]},
+    teacher:{label:'مدرسين',cs:{tag:'MA Physics',title:'نقلة كاملة لهوية مدرس فيزيا',need:'مدرس يبان أقوى من اللي حواليه ويجيب طلبة جديدة',did:'هوية بصرية كاملة: إنترو موشن، وريلز، وبوستات، وأكتر من 50 ثامبنيل يوتيوب، ومطبوعات للسنتر',result:'شغل أونلاين ومطبوع بنفس الهوية'},items:[
+      vid('thunder.mp4','إنترو موشن Physics Thunderbolt'),
+      reel('ma_reel_exam.mp4','ma_reel_exam_poster.jpg','ريل Exam Reveal'),img('ma_examnight.webp','بوستر Exam Night','9 / 16'),
+      img('t_ohm.webp','ثامبنيل يوتيوب','16 / 9'),img('t_wires.webp','ثامبنيل يوتيوب','16 / 9'),
+      img('t_solenoid.webp','ثامبنيل يوتيوب','16 / 9'),img('t_trial.webp','ثامبنيل يوتيوب','16 / 9'),
+      img('ma_x.webp','بوستر Physics Thunderbolt','3 / 4'),img('ma_print_exam.webp','مطبوع: امتحان الـ1000 جنيه','3 / 4'),
+      img('ma_allornothing.webp','بوست مسابقة','1 / 1'),img('ma_nowon.webp','بوست حصص جديدة','1 / 1')]},
+    food:{label:'مطاعم',cs:{tag:'درة الشام',title:'مطعم شامي من اللوجو للعروض',need:'شكل مميز للمطعم وعروض تفتح النفس',did:'لوجو، وبوستات عروض ووجبات، وبانر',result:'هوية واحدة في كل حاجة'},items:[
+      img('durra_banner.webp','بانر مطعم درة الشام','9 / 4',true),
+      img('durra_logo.webp','لوجو درة الشام','4 / 5'),img('durra_box.webp','عرض بوكس مشويات','4 / 5'),
+      img('durra_meal.webp','بوست الوجبة المتكاملة','1 / 1',true)]},
+    events:{label:'فعاليات وحملات',cs:{tag:'رسالة · فرع المهندسين',title:'حملات وفعاليات لجهة خيرية',need:'الناس تعرف الفعالية وتيجي وتشارك',did:'لوجوهات للفعاليات، وبوسترات، وسلسلة كاملة لحفلة',result:'واحدة من أنجح حملات الفرع'},items:[
+      img('resala_kabo.webp','سلسلة التاريخ: كابو الحفلة','1 / 1',true),
+      img('resala_family.webp','بوستر يوم العيلة','4 / 5'),img('resala_trip.webp','تصميم قافلة','4 / 5'),
+      img('resala_hist1.webp','سلسلة فعالية التاريخ','1 / 1'),img('resala_hist2.webp','سلسلة فعالية التاريخ','1 / 1')]},
+    art:{label:'بوسترات سينما',cs:{tag:'فان آرت',title:'بوسترات بروح السينما',need:'تجربة أساليب بصرية جديدة',did:'دمج صور، وإضاءة، وتلوين سينمائي كامل',result:'نفس المستوى ده بيروح في إعلانات العملاء'},items:[
+      img('fan_hp.webp','ثلاثية بوسترات','7 / 3',true),
+      img('fan_harry.webp','بوستر فان آرت','3 / 4'),img('fan_blade.webp','بوستر فان آرت','3 / 4'),
+      img('fan_1917.webp','بوستر فان آرت','3 / 4'),img('fan_lalaland.webp','بوستر فان آرت','3 / 4'),
+      img('fan_parasite.webp','بوستر فان آرت','3 / 4'),img('fan_pulp.webp','بوستر فان آرت','3 / 4'),
+      img('fan_skyfall.webp','بوستر فان آرت','3 / 4'),img('fan_revenant.webp','بوستر فان آرت','3 / 4')],
+      note:'بوسترات فان آرت شخصية لأفلام، مش شغل تجاري ومش تابعة لأصحاب الأفلام.'}
+  };
+  var order=['clinic','teacher','food','events','art'];
+  var tabs=document.getElementById('tabs'), grid=document.getElementById('grid');
+  function el(tag,attrs){var e=document.createElement(tag);for(var k in attrs){if(k==='style')e.style.cssText=attrs[k];else e.setAttribute(k,attrs[k]);}return e;}
+  function show(key){
+    var d=data[key];
+    [].forEach.call(tabs.children,function(b){b.setAttribute('aria-selected',b.dataset.k===key?'true':'false')});
+    document.getElementById('csTag').textContent=d.cs.tag;
+    document.getElementById('csTitle').textContent=d.cs.title;
+    document.getElementById('csNeed').textContent=d.cs.need;
+    document.getElementById('csDid').textContent=d.cs.did;
+    document.getElementById('csResult').textContent=d.cs.result;
+    document.getElementById('note').textContent=d.note||'';
+    grid.innerHTML='';
+    d.items.forEach(function(it){
+      var c=el('div',{'class':'tile'+(it.wide?' wide':''),style:'aspect-ratio:'+it.ar});
+      if(it.t==='img'){var i=el('img',{src:A+it.f,alt:it.alt,loading:'lazy'});i.addEventListener('click',function(){openLb(A+it.f,it.alt)});c.appendChild(i);}
+      else if(it.t==='vid'){var v=el('video',{src:A+it.f,'aria-label':it.alt,playsinline:'',loop:'',preload:'metadata'});v.muted=true;v.autoplay=true;c.appendChild(v);v.play&&v.play().catch(function(){});}
+      else {var rv=el('video',{src:A+it.f,poster:A+it.p,'aria-label':it.alt,controls:'',playsinline:'',preload:'metadata'});rv.addEventListener('error',function(){c.remove()});c.appendChild(rv);}
+      grid.appendChild(c);
+    });
+  }
+  order.forEach(function(k){
+    var b=el('button',{'class':'chip',role:'tab','aria-selected':'false'});b.dataset.k=k;b.textContent=data[k].label;
+    b.addEventListener('click',function(){show(k)});tabs.appendChild(b);
+  });
+  show('clinic');
+
+  var exp=[
+    {t:'قناة "طاره وكبوت" لريفيوهات العربيات',d:'اللوجو ومسؤولية الفيديوهات من البداية. القناة كبرت، وصاحبها بقى من بروكرز العربيات المعروفين في القاهرة.'},
+    {t:'رسالة · فرع المهندسين',d:'انضم للفريق الإعلامي، وبقى قائد الفريق في أقل من 3 شهور، وقاد واحدة من أنجح حملات الفرع.'},
+    {t:'MA Physics',d:'نقلة كاملة في الهوية البصرية، أونلاين ومطبوع، وساعدت في جذب طلبة جديدة.'},
+    {t:'YouCan Dental Clinic',d:'إدارة محتوى عيادة جديدة: بوستات، وريلز للدكتورة، وموشن.'}
+  ];
+  var ex=document.getElementById('exp');
+  exp.forEach(function(e){
+    var w=el('div',{style:'position:relative;padding:0 20px 18px 0;display:flex;flex-direction:column;gap:4px'});
+    w.appendChild(el('div',{style:'position:absolute;right:-7px;top:6px;width:12px;height:12px;border-radius:6px;background:#FF7A1A'}));
+    var t=el('div',{style:'font-weight:600;font-size:16px'});t.textContent=e.t;w.appendChild(t);
+    var p=el('div',{'class':'muted',style:'font-size:14px;line-height:1.65'});p.textContent=e.d;w.appendChild(p);
+    ex.appendChild(w);
+  });
+
+  var sv=['كتابة السكريبت والهوك','تصوير وتوجيه قدام الكاميرا','مونتاج وصوت','موشن جرافيك وإنتروهات','بوستات وثامبنيلز','لوجو وهوية ومطبوعات','إدارة الصفحة والرسايل'];
+  var svb=document.getElementById('services');
+  sv.forEach(function(s,i){var d=el('div',{'class':'box card',style:'border-radius:14px;padding:14px;font-size:14px;font-weight:600'+(i===sv.length-1?';grid-column:span 2':'')});d.textContent=s;svb.appendChild(d);});
+
+  var st=[
+    ['نسمعك الأول','نفهم البيزنس، والجمهور، واللي عايز توصله بالظبط'],
+    ['نوصل لأرضية مشتركة','الكمية والمواعيد والشكل، نتفق عليهم سوا بالطريقة اللي تريحك'],
+    ['تنفيذ وتعديل','سكريبت وتصوير ومونتاج وموشن، ونعدّل لحد ما نوصل للي في دماغك'],
+    ['متابعة وتطوير','بنتابع النتايج، وبنواكب ترندات التصميم والتسويق أول بأول، عشان المحتوى يفضل جديد']
+  ];
+  var sb=document.getElementById('steps');
+  st.forEach(function(s,i){
+    var r=el('div',{style:'display:flex;gap:14px;align-items:flex-start'});
+    var n=el('div',{'class':'disp',style:'flex:none;width:36px;height:36px;border-radius:18px;border:1px solid #FF7A1A;color:#FF9A4D;display:flex;align-items:center;justify-content:center;font-weight:700'});n.textContent=i+1;r.appendChild(n);
+    var b=el('div',{style:'display:flex;flex-direction:column;gap:2px;padding-top:4px'});
+    var t=el('div',{style:'font-weight:600;font-size:16px'});t.textContent=s[0];b.appendChild(t);
+    var d=el('div',{'class':'muted',style:'font-size:14px;line-height:1.6'});d.textContent=s[1];b.appendChild(d);
+    r.appendChild(b);sb.appendChild(r);
+  });
+
+  var lb=document.getElementById('lb'),lbi=document.getElementById('lbImg');
+  function openLb(src,alt){lbi.src=src;lbi.alt=alt;lb.classList.add('on');}
+  lb.addEventListener('click',function(){lb.classList.remove('on')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on')});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(s){io.observe(s)});
+  } else document.querySelectorAll('.reveal').forEach(function(s){s.classList.add('in')});
+})();
+</script>
+</body>
+</html>
