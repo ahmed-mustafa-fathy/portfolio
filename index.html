@@ -76,7 +76,7 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
   .stack{height:520px;max-width:760px;margin:16px auto 0}
   .chips{padding:0 40px}
   #work>div{padding-left:40px!important;padding-right:40px!important}
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;row-gap:0;grid-auto-rows:4px;grid-auto-flow:row dense}
   #services{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   #services>div:last-child{grid-column:auto!important}
   #steps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -245,9 +245,24 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
       if(it.t==='img'){var i=el('img',{src:A+it.f,alt:it.alt,loading:'lazy'});i.addEventListener('click',function(){openLb(A+it.f,it.alt)});c.appendChild(i);}
       else if(it.t==='vid'){var v=el('video',{src:A+it.f,'aria-label':it.alt,playsinline:'',loop:'',preload:'metadata'});v.muted=true;v.autoplay=true;c.appendChild(v);v.play&&v.play().catch(function(){});}
       else {var rv=el('video',{src:A+it.f,poster:A+it.p,'aria-label':it.alt,controls:'',playsinline:'',preload:'metadata'});rv.addEventListener('error',function(){c.remove()});c.appendChild(rv);}
+      c.dataset.ar=it.ar;
       grid.appendChild(c);
     });
+    pack();
   }
+  // desktop: masonry. Each tile spans as many 4px rows as its own height, so nothing leaves a hole under it.
+  var wideMQ=window.matchMedia('(min-width:960px)');
+  function pack(){
+    var tiles=grid.children;
+    if(!wideMQ.matches){for(var i=0;i<tiles.length;i++)tiles[i].style.gridRow='';return;}
+    var gap=12, colW=(grid.clientWidth-3*gap)/4;
+    for(var j=0;j<tiles.length;j++){
+      var t=tiles[j], p=(t.dataset.ar||'1 / 1').split('/'), cols=t.classList.contains('wide')?2:1;
+      var h=(cols*colW+(cols-1)*gap)*parseFloat(p[1])/parseFloat(p[0]);
+      t.style.gridRow='span '+Math.ceil((h+gap)/4);
+    }
+  }
+  window.addEventListener('resize',pack);
   order.forEach(function(k){
     var b=el('button',{'class':'chip',role:'tab','aria-selected':'false'});b.dataset.k=k;b.textContent=data[k].label;
     b.addEventListener('click',function(){show(k)});tabs.appendChild(b);
