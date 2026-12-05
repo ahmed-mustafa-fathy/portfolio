@@ -35,11 +35,14 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
 .wa{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:#1FA855;color:#fff;font-weight:600;text-decoration:none}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
-@keyframes words{0%,20%{transform:translateY(0)}25%,45%{transform:translateY(-25%)}50%,70%{transform:translateY(-50%)}75%,95%{transform:translateY(-75%)}100%{transform:translateY(0)}}
+/* rotating hero words: each word fades and rises in place, nothing is clipped */
+@keyframes word{0%{opacity:0;transform:translateY(.35em);filter:blur(6px)}4%{opacity:1;transform:none;filter:blur(0)}21%{opacity:1;transform:none;filter:blur(0)}25%{opacity:0;transform:translateY(-.35em);filter:blur(6px)}100%{opacity:0;transform:translateY(-.35em);filter:blur(6px)}}
+.rot{display:inline-grid;vertical-align:baseline;color:#FF7A1A}
+.rot>span{grid-area:1/1;opacity:0;animation:word 9s ease-in-out infinite both}
+.rot>span:nth-child(2){animation-delay:2.25s}.rot>span:nth-child(3){animation-delay:4.5s}.rot>span:nth-child(4){animation-delay:6.75s}
 @keyframes glow{0%{box-shadow:0 0 0 0 rgba(31,168,85,.55)}100%{box-shadow:0 0 0 14px rgba(31,168,85,0)}}
 .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .bob{animation:bob 6s ease-in-out infinite}
-.words{animation:words 9s cubic-bezier(.7,0,.3,1) infinite}
 .glow{animation:glow 2.2s ease-out infinite}
 .card{transition:transform .35s ease,border-color .35s ease}.card:hover{transform:translateY(-4px);border-color:#FF7A1A}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
@@ -58,6 +61,8 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
 .tile{border-radius:12px;overflow:hidden;background:#1E2128;border:1px solid #2E3138}
 .tile img,.tile video{width:100%;height:100%;object-fit:cover;background:#000}
 .tile img{transition:transform .4s ease;cursor:zoom-in}.tile:hover img{transform:scale(1.03)}
+.tile{position:relative}
+.lbl{position:absolute;top:8px;right:8px;max-width:calc(100% - 16px);pointer-events:none;font-size:12px;font-weight:600;line-height:1.4;color:#fff;background:rgba(8,9,11,.72);border:1px solid rgba(255,122,26,.45);border-radius:999px;padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wide{grid-column:span 2}
 .pill{align-self:flex-start;font-size:13px;font-weight:600;color:#FF9A4D;background:#2A1C12;border-radius:999px;padding:6px 12px}
 /* lightbox */
@@ -83,7 +88,7 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
   #services>div:last-child{grid-column:auto!important}
   #steps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.rot>span:first-child{opacity:1}}
 </style>
 </head>
 <body>
@@ -106,7 +111,7 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
 
   <section style="padding:20px 20px 8px;display:flex;flex-direction:column;gap:16px">
     <div class="rise" style="align-self:flex-start;font-size:12px;font-weight:600;color:#FF9A4D;border:1px solid #3A2A1E;border-radius:999px;padding:6px 12px">سكريبت · تصوير · موشن · إدارة صفحات</div>
-    <h1 class="rise" style="margin:0;font-size:34px;line-height:1.3;font-weight:800;animation-delay:.12s">محتوى بيخلّي الناس <span style="display:inline-block;height:1.3em;overflow:hidden;vertical-align:bottom;color:#FF7A1A"><span class="words" style="display:flex;flex-direction:column"><span style="height:1.3em">توقف</span><span style="height:1.3em">تتفرج</span><span style="height:1.3em">تتفاعل</span><span style="height:1.3em">تتواصل</span></span></span></h1>
+    <h1 class="rise" style="margin:0;font-size:34px;line-height:1.3;font-weight:800;animation-delay:.12s">محتوى بيخلّي الناس <span class="rot"><span>توقف</span><span>تتفرج</span><span>تتفاعل</span><span>تتواصل</span></span></h1>
     <p class="rise soft" style="margin:0;font-size:16px;line-height:1.75;animation-delay:.24s">سكريبت، تصوير، مونتاج، موشن جرافيك، وإدارة الصفحة. لأي بيزنس أو صاحب فكرة عايز صفحته تتشاف، من الفكرة لحد النشر.</p>
     <div class="rise" style="display:flex;gap:10px;animation-delay:.36s">
       <a class="wa glow" href="https://wa.me/201007889395" target="_blank" rel="noopener" style="flex:1;height:52px;font-size:16px">ابعت على واتساب</a>
@@ -130,7 +135,7 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
 
   <section id="work" style="padding:32px 0 8px;display:flex;flex-direction:column;gap:16px">
     <div style="padding:0 20px;display:flex;flex-direction:column;gap:6px">
-      <h2>أهم المشاريع</h2>
+      <h2>عينات من أهم المشاريع</h2>
       <p class="muted" style="margin:0;font-size:14px;line-height:1.6">نماذج من شغل حقيقي في مجالات مختلفة. اختار المجال وشوف.</p>
     </div>
     <div class="chips" role="tablist" id="tabs"></div>
@@ -148,7 +153,7 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
   </section>
 
   <section class="sec reveal">
-    <h2>أكبر المشاريع اللي اشتغلنا عليها</h2>
+    <h2>أكبر المشاريع اللي اشتغلت عليها</h2>
     <div style="display:flex;gap:14px;align-items:center">
       <img src="assets/ahmed.webp" alt="أحمد مصطفى" style="flex:none;width:96px;height:96px;border-radius:20px;object-fit:cover;object-position:50% 20%;border:1px solid #FF7A1A">
       <p class="soft" style="margin:0;font-size:15px;line-height:1.75">أحمد مصطفى. من 2020 شغال على المحتوى البصري لصناع محتوى وبيزنسات وجهات خيرية، ودي أهم المحطات:</p>
@@ -163,19 +168,19 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
   </section>
 
   <section class="sec reveal">
-    <h2>إزاي بنشتغل</h2>
+    <h2>إزاي بشتغل</h2>
     <p class="soft" style="margin:0;font-size:15px;line-height:1.75">مفيش قالب ثابت. كل شغل بيتظبط على مقاس صاحبه، وكل حاجة بالاتفاق وعلى حسب راحتك.</p>
     <div id="steps" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
 
   <section class="box reveal" style="margin:36px 20px 0;padding:22px 20px;display:flex;flex-direction:column;gap:12px">
     <h2 style="font-size:24px">الأسعار</h2>
-    <p class="soft" style="margin:0;font-size:15px;line-height:1.75">السعر بيتحدد على حسب الشغل المطلوب. ولو محتاج أكتر من حاجة، بنعملك باقة مخصوص على قد احتياج صفحتك، وبأسعار مميزة جدًا للباقات.</p>
-    <a href="https://wa.me/201007889395" target="_blank" rel="noopener" style="align-self:flex-start;font-size:15px;font-weight:600;color:#FF9A4D;text-decoration:none">ابعت اللي محتاجه ونبعتلك عرض سعر ←</a>
+    <p class="soft" style="margin:0;font-size:15px;line-height:1.75">السعر بيتحدد على حسب الشغل المطلوب. ولو محتاج أكتر من حاجة، بعملك باقة مخصوص على قد احتياج صفحتك، وبأسعار مميزة جدًا للباقات.</p>
+    <a href="https://wa.me/201007889395" target="_blank" rel="noopener" style="align-self:flex-start;font-size:15px;font-weight:600;color:#FF9A4D;text-decoration:none">ابعت اللي محتاجه وأبعتلك عرض سعر ←</a>
   </section>
 
   <section id="contact" style="margin-top:36px;background:#FF7A1A;color:#16110C;padding:36px 20px;display:flex;flex-direction:column;gap:16px">
-    <h2>عندك فكرة؟ ابعتها ونقولك هتتعمل إزاي</h2>
+    <h2>عندك فكرة؟ ابعتها وأقولك هتتعمل إزاي</h2>
     <a href="https://wa.me/201007889395" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;height:54px;border-radius:14px;background:#0E0F12;color:#fff;font-weight:600;font-size:17px;text-decoration:none">
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1FA855" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.4L3 20.5l1.6-5.3A8.5 8.5 0 1 1 21 11.5z"/></svg>
       ابعت على واتساب
@@ -199,20 +204,28 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
   function img(f,alt,ar,wide){return{t:'img',f:f,alt:alt,ar:ar,wide:!!wide}}
   function vid(f,alt){return{t:'vid',f:f,alt:alt,ar:'16 / 9',wide:true}}
   function reel(f,p,alt){return{t:'reel',f:f,p:p,alt:alt,ar:'9 / 16'}}
+  function clip(f,p,alt){return{t:'reel',f:f,p:p,alt:alt,ar:'16 / 9',wide:true}}
   var data={
     clinic:{label:'عيادات',cs:{tag:'YouCan Dental Clinic',title:'عيادة أسنان جديدة عمرها شهر',need:'الناس تعرف العيادة وتثق في الدكتورة من أول بوست',did:'هوية ثابتة للبوستات، وريلز الدكتورة بتشرح، وريلز موشن جرافيك',result:'محتوى ثابت الهوية من أول بوست'},items:[
       img('yc_doctor.webp','تصميم لعيادة YouCan','1 / 1'),img('yc_services.webp','تصميم لعيادة YouCan','1 / 1'),
-      reel('yc_reel_doctor.mp4','yc_reel_doctor_poster.jpg','ريل الدكتورة بتشرح'),reel('yc_reel_questions.mp4','yc_reel_questions_poster.jpg','ريل عرفونا أسئلتكم'),
-      img('yc_wisdom.webp','تصميم لعيادة YouCan','1 / 1'),img('yc_braces.webp','تصميم لعيادة YouCan','1 / 1'),
-      img('yc_offer.webp','عرض لعيادة YouCan','1 / 1'),img('yc_free.webp','عرض لعيادة YouCan','1 / 1'),
-      img('noha1.webp','كارت عيادة Noha Care - وش','3 / 2'),img('noha2.webp','كارت عيادة Noha Care - ضهر','3 / 2')]},
+      reel('yc_reel_doctor.mp4','yc_reel_doctor_poster.jpg','ريل: الدكتورة بتشرح'),reel('yc_reel_questions.mp4','yc_reel_questions_poster.jpg','ريل: عرفونا أسئلتكم'),
+      img('yc_jaw.webp','بوست إزالة أورام الفك','1 / 1'),img('yc_wisdom.webp','بوست خلع الضروس المدفونة','1 / 1'),
+      img('yc_smile.webp','بوست سنانك أمانتنا','1 / 1'),img('yc_braces.webp','بوست تقويم الأسنان','1 / 1'),
+      img('yc_nagwa.webp','بوست تعريف بالدكتورة','900 / 745'),
+      img('yc_offer.webp','عرض تنظيف الجير','1 / 1'),img('yc_free.webp','عرض كشف مجاني','1 / 1')]},
     teacher:{label:'مدرسين',cs:{tag:'MA Physics',title:'نقلة كاملة لهوية مدرس فيزيا',need:'مدرس يبان أقوى من اللي حواليه ويجيب طلبة جديدة',did:'هوية بصرية كاملة: إنترو موشن، وريلز، وبوستات، وأكتر من 50 ثامبنيل يوتيوب، ومطبوعات للسنتر',result:'شغل أونلاين ومطبوع بنفس الهوية'},items:[
       vid('thunder.mp4','إنترو موشن Physics Thunderbolt'),
-      reel('ma_reel_exam.mp4','ma_reel_exam_poster.jpg','ريل Exam Reveal'),img('ma_examnight.webp','بوستر Exam Night','9 / 16'),
-      img('t_ohm.webp','ثامبنيل يوتيوب','16 / 9'),img('t_wires.webp','ثامبنيل يوتيوب','16 / 9'),
-      img('t_solenoid.webp','ثامبنيل يوتيوب','16 / 9'),img('t_trial.webp','ثامبنيل يوتيوب','16 / 9'),
+      clip('ma_promo.mp4','ma_promo_poster.jpg','برومو: تصوير ومونتاج في السنتر'),
+      reel('ma_reel_exam.mp4','ma_reel_exam_poster.jpg','ريل: Exam Reveal'),img('ma_examnight.webp','بوستر Exam Night','9 / 16'),
+      img('ma_students.webp','طلبة السنتر: The best of the best','16 / 9',true),
+      img('t_summary.webp','ثامبنيل يوتيوب','16 / 9'),img('t_deviation.webp','ثامبنيل يوتيوب','16 / 9'),
+      img('t_waves.webp','ثامبنيل يوتيوب','16 / 9'),img('t_highlevel.webp','ثامبنيل يوتيوب','16 / 9'),
+      img('t_competition.webp','ثامبنيل يوتيوب','16 / 9'),img('t_fluid.webp','ثامبنيل يوتيوب','16 / 9'),
+      img('t_quiz.webp','ثامبنيل يوتيوب','16 / 9'),img('t_trial.webp','ثامبنيل يوتيوب','16 / 9'),
       img('ma_x.webp','بوستر Physics Thunderbolt','3 / 4'),img('ma_print_exam.webp','مطبوع: امتحان الـ1000 جنيه','3 / 4'),
-      img('ma_allornothing.webp','بوست مسابقة','1 / 1'),img('ma_nowon.webp','بوست حصص جديدة','1 / 1')]},
+      img('ma_weekoff.webp','بوست Week Off','1 / 1'),img('ma_revision.webp','بوست مواعيد المراجعة','1 / 1'),
+      img('ma_allornothing.webp','بوست مسابقة','1 / 1'),img('ma_firstsec.webp','بوست بداية الصف الأول','1 / 1'),
+      img('ma_nowon.webp','بوست حصص جديدة','1 / 1')]},
     food:{label:'مطاعم',cs:{tag:'درة الشام',title:'مطعم شامي من اللوجو للعروض',need:'شكل مميز للمطعم وعروض تفتح النفس',did:'لوجو، وبوستات عروض ووجبات، وبانر',result:'هوية واحدة في كل حاجة'},items:[
       img('durra_banner.webp','بانر مطعم درة الشام','9 / 4',true),
       img('durra_logo.webp','لوجو درة الشام','4 / 5'),img('durra_box.webp','عرض بوكس مشويات','4 / 5'),
@@ -220,7 +233,8 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
     events:{label:'فعاليات وحملات',cs:{tag:'رسالة · فرع المهندسين',title:'حملات وفعاليات لجهة خيرية',need:'الناس تعرف الفعالية وتيجي وتشارك',did:'لوجوهات للفعاليات، وبوسترات، وسلسلة كاملة لحفلة',result:'واحدة من أنجح حملات الفرع'},items:[
       img('resala_kabo.webp','سلسلة التاريخ: كابو الحفلة','1 / 1',true),
       img('resala_family.webp','بوستر يوم العيلة','4 / 5'),img('resala_trip.webp','تصميم قافلة','4 / 5'),
-      img('resala_hist1.webp','سلسلة فعالية التاريخ','1 / 1'),img('resala_hist2.webp','سلسلة فعالية التاريخ','1 / 1')]},
+      img('resala_hist1.webp','سلسلة فعالية التاريخ','1 / 1'),img('resala_hist2.webp','سلسلة فعالية التاريخ','1 / 1'),
+      img('resala_logo_family.webp','لوجو فعالية يوم العيلة 2','1 / 1'),img('resala_logo_camp.webp','لوجو معسكر المهندسين','1 / 1')]},
     art:{label:'بوسترات سينما',cs:{tag:'فان آرت',title:'بوسترات بروح السينما',need:'تجربة أساليب بصرية جديدة',did:'دمج صور، وإضاءة، وتلوين سينمائي كامل',result:'نفس المستوى ده بيروح في إعلانات العملاء'},items:[
       img('fan_hp.webp','ثلاثية بوسترات','7 / 3',true),
       img('fan_harry.webp','بوستر فان آرت','3 / 4'),img('fan_blade.webp','بوستر فان آرت','3 / 4'),
@@ -247,6 +261,7 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
       if(it.t==='img'){var i=el('img',{src:A+it.f,alt:it.alt,loading:'lazy'});i.addEventListener('click',function(){openLb(A+it.f,it.alt)});c.appendChild(i);}
       else if(it.t==='vid'){var v=el('video',{src:A+it.f,'aria-label':it.alt,playsinline:'',loop:'',preload:'metadata'});v.muted=true;v.autoplay=true;c.appendChild(v);v.play&&v.play().catch(function(){});}
       else {var rv=el('video',{src:A+it.f,poster:A+it.p,'aria-label':it.alt,controls:'',playsinline:'',preload:'metadata'});rv.addEventListener('error',function(){TILES.splice(TILES.indexOf(c),1);c.remove();pack();});c.appendChild(rv);}
+      if(it.t!=='img'){var lb=el('div',{'class':'lbl'});lb.textContent=it.alt;c.appendChild(lb);}
       var p=it.ar.split('/');c.dataset.r=parseFloat(p[0])/parseFloat(p[1]);
       TILES.push(c);grid.appendChild(c);
     });
@@ -314,10 +329,10 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
   sv.forEach(function(s,i){var d=el('div',{'class':'box card',style:'border-radius:14px;padding:14px;font-size:14px;font-weight:600'+(i===sv.length-1?';grid-column:span 2':'')});d.textContent=s;svb.appendChild(d);});
 
   var st=[
-    ['نسمعك الأول','نفهم البيزنس، والجمهور، واللي عايز توصله بالظبط'],
+    ['بسمعك الأول','أفهم البيزنس، والجمهور، واللي عايز توصله بالظبط'],
     ['نوصل لأرضية مشتركة','الكمية والمواعيد والشكل، نتفق عليهم سوا بالطريقة اللي تريحك'],
-    ['تنفيذ وتعديل','سكريبت وتصوير ومونتاج وموشن، ونعدّل لحد ما نوصل للي في دماغك'],
-    ['متابعة وتطوير','بنتابع النتايج، وبنواكب ترندات التصميم والتسويق أول بأول، عشان المحتوى يفضل جديد']
+    ['تنفيذ وتعديل','سكريبت وتصوير ومونتاج وموشن، وأعدّل لحد ما نوصل للي في دماغك'],
+    ['متابعة وتطوير','بتابع النتايج، وبواكب ترندات التصميم والتسويق أول بأول، عشان المحتوى يفضل جديد']
   ];
   var sb=document.getElementById('steps');
   st.forEach(function(s,i){
