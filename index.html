@@ -76,7 +76,9 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
   .stack{height:520px;max-width:760px;margin:16px auto 0}
   .chips{padding:0 40px}
   #work>div{padding-left:40px!important;padding-right:40px!important}
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:12px;row-gap:0;grid-auto-rows:4px;grid-auto-flow:row dense}
+  .grid.just{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .grid.just .jrow{display:flex;gap:12px;width:100%}
+  .grid.just .tile{min-width:0;aspect-ratio:auto!important}
   #services{grid-template-columns:repeat(4,minmax(0,1fr))!important}
   #services>div:last-child{grid-column:auto!important}
   #steps{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -239,30 +241,53 @@ h2{margin:0;font-size:26px;line-height:1.4;font-weight:800}
     document.getElementById('csDid').textContent=d.cs.did;
     document.getElementById('csResult').textContent=d.cs.result;
     document.getElementById('note').textContent=d.note||'';
-    grid.innerHTML='';
+    grid.innerHTML='';TILES=[];
     d.items.forEach(function(it){
       var c=el('div',{'class':'tile'+(it.wide?' wide':''),style:'aspect-ratio:'+it.ar});
       if(it.t==='img'){var i=el('img',{src:A+it.f,alt:it.alt,loading:'lazy'});i.addEventListener('click',function(){openLb(A+it.f,it.alt)});c.appendChild(i);}
       else if(it.t==='vid'){var v=el('video',{src:A+it.f,'aria-label':it.alt,playsinline:'',loop:'',preload:'metadata'});v.muted=true;v.autoplay=true;c.appendChild(v);v.play&&v.play().catch(function(){});}
-      else {var rv=el('video',{src:A+it.f,poster:A+it.p,'aria-label':it.alt,controls:'',playsinline:'',preload:'metadata'});rv.addEventListener('error',function(){c.remove()});c.appendChild(rv);}
-      c.dataset.ar=it.ar;
-      grid.appendChild(c);
+      else {var rv=el('video',{src:A+it.f,poster:A+it.p,'aria-label':it.alt,controls:'',playsinline:'',preload:'metadata'});rv.addEventListener('error',function(){TILES.splice(TILES.indexOf(c),1);c.remove();pack();});c.appendChild(rv);}
+      var p=it.ar.split('/');c.dataset.r=parseFloat(p[0])/parseFloat(p[1]);
+      TILES.push(c);grid.appendChild(c);
     });
     pack();
   }
-  // desktop: masonry. Each tile spans as many 4px rows as its own height, so nothing leaves a hole under it.
-  var wideMQ=window.matchMedia('(min-width:960px)');
+  // desktop: justified rows. The tiles keep their order; they are split into rows whose widths balance,
+  // and every row is scaled to exactly the grid's width, so each picture is uncropped and nothing leaves a hole.
+  var TILES=[], wideMQ=window.matchMedia('(min-width:960px)');
   function pack(){
-    var tiles=grid.children;
-    if(!wideMQ.matches){for(var i=0;i<tiles.length;i++)tiles[i].style.gridRow='';return;}
-    var gap=12, colW=(grid.clientWidth-3*gap)/4;
-    for(var j=0;j<tiles.length;j++){
-      var t=tiles[j], p=(t.dataset.ar||'1 / 1').split('/'), cols=t.classList.contains('wide')?2:1;
-      var h=(cols*colW+(cols-1)*gap)*parseFloat(p[1])/parseFloat(p[0]);
-      t.style.gridRow='span '+Math.ceil((h+gap)/4);
+    grid.innerHTML='';
+    if(!wideMQ.matches){
+      grid.classList.remove('just');
+      TILES.forEach(function(t){t.style.flex='';t.style.height='';grid.appendChild(t);});
+      return;
     }
+    grid.classList.add('just');
+    var gap=12, W=grid.clientWidth, target=Math.max(240,Math.min(340,W*0.28));
+    var r=TILES.map(function(t){return +t.dataset.r}), n=r.length, sum=0;
+    r.forEach(function(x){sum+=x});
+    var k=Math.max(1,Math.min(n,Math.round(sum*target/W+0.3)));
+    // balanced contiguous split of the ratios into k rows (least squares around the mean row)
+    var best=[], cut=[], pre=[0];
+    for(var i=0;i<n;i++)pre.push(pre[i]+r[i]);
+    var mean=sum/k;
+    for(var a=0;a<=n;a++){best.push([]);cut.push([]);for(var b=0;b<=k;b++){best[a].push(Infinity);cut[a].push(0);}}
+    best[0][0]=0;
+    for(var j=1;j<=k;j++)for(var e=1;e<=n;e++)for(var s=j-1;s<e;s++){
+      if(best[s][j-1]===Infinity)continue;
+      var dv=pre[e]-pre[s]-mean, v=best[s][j-1]+dv*dv;
+      if(v<best[e][j]){best[e][j]=v;cut[e][j]=s;}
+    }
+    var rows=[], end=n;
+    for(var q=k;q>0;q--){var st=cut[end][q];rows.unshift([st,end]);end=st;}
+    rows.forEach(function(rg){
+      var row=el('div',{'class':'jrow'}), rs=pre[rg[1]]-pre[rg[0]], cnt=rg[1]-rg[0];
+      var h=(W-gap*(cnt-1))/rs;
+      for(var m=rg[0];m<rg[1];m++){var t=TILES[m];t.style.flex=r[m]+' 1 0';t.style.height=h+'px';row.appendChild(t);}
+      grid.appendChild(row);
+    });
   }
-  window.addEventListener('resize',pack);
+  var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(pack,120);});
   order.forEach(function(k){
     var b=el('button',{'class':'chip',role:'tab','aria-selected':'false'});b.dataset.k=k;b.textContent=data[k].label;
     b.addEventListener('click',function(){show(k)});tabs.appendChild(b);
